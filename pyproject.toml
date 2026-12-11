@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "straply"
+dynamic = ["version"]
+description = "Python client for the Straply API: daily-fresh data on 140M+ U.S. homes (listings, sales, rents, estimates, market stats, change feed)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Straply", email = "hello@straply.com" }]
+requires-python = ">=3.8"
+dependencies = ["httpx>=0.23"]
+keywords = ["real estate", "property data", "housing", "listings", "mls", "api", "sdk", "zip code", "home values", "rent"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://straply.com"
+Documentation = "https://straply.com/docs"
+Source = "https://github.com/straply/straply-python"
+"API reference (OpenAPI)" = "https://straply.com/openapi.json"
+Pricing = "https://straply.com/pricing"
+
+[tool.hatch.version]
+path = "src/straply/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/straply"]
